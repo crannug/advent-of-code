@@ -1,8 +1,10 @@
 import re
 import time
 from itertools import product
+from pathlib import Path
 
-with open("input5", "r") as file:
+input_path = Path(__file__).parent / "input4"
+with open(input_path, "r") as file:
     raw_buttons = file.read()
 
 raw_buttons = re.findall(r"\[(.*?)\]", raw_buttons)

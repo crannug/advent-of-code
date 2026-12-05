@@ -1,7 +1,10 @@
 from itertools import combinations
+from pathlib import Path
 
-with open("inputpuzzle3", "r") as file:
+input_path = Path(__file__).parent / "inputpuzzle3"
+with open(input_path, "r") as file:
     forest = file.read().splitlines()
+
 
 trees = {
     (r, c) for r, row in enumerate(forest) for c, char in enumerate(row) if char == "#"
@@ -60,3 +63,5 @@ for (r1, c1), (r2, c2) in combinations(sorted(trees), 2):
     if (r1 + dc, c1 - dr) in trees and (r2 + dc, c2 - dr) in trees:
         boxes_diag += 1
 print(boxes_diag)
+
+# i dont remember which of these was right...

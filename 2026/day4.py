@@ -1,13 +1,16 @@
-with open("input4", "r") as file:
+from pathlib import Path
+
+input_path = Path(__file__).parent / "input4"
+with open(input_path, "r") as file:
     # codes = file.read().splitlines() part 1
-    codes = "".join(file.read().splitlines())
+    codes = "".join(file.read().splitlines())  # part 2
 
 # print(f"Total input lines: {len(codes)}")
 
 total_instructions = 0
 
 
-# take a line and split it into i columns
+# take a line and split it into i "columns"
 # if all columns in a given split contain the same characters (not counting ?)
 # add that number of columns to total instructions
 # ?????r????? gets split into one column, all the letters in that column are the same, so one instruction
