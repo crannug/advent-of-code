@@ -3,7 +3,7 @@ import time
 from itertools import product
 from pathlib import Path
 
-input_path = Path(__file__).parent / "input4"
+input_path = Path(__file__).parent / "input5"
 with open(input_path, "r") as file:
     raw_buttons = file.read()
 
