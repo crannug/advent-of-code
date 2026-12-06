@@ -47,3 +47,51 @@ corner_bfs = [bfs(corner) for corner in corners]
 ]
 
 print(center)
+
+# part 2
+
+from itertools import product
+
+
+def fun(x, y, d1, d2, d3):
+    return (
+        abs(47 - x) + abs(30 - y) == d1
+        and abs(29 - x) + abs(59 - y) == d2
+        and abs(56 - x) + abs(35 - y) == d3
+    )
+
+
+dict1 = bfs(1)
+dict2 = bfs(2)
+dict3 = bfs(3)
+
+
+located = {}
+for light in full_grid:
+    vals = [
+        (x, y)
+        for x, y in product(range(16, 70), range(19, 71))
+        if fun(x, y, dict1[light], dict2[light], dict3[light])
+    ]
+    if len(vals) == 1:
+        located[light] = vals[0]
+
+
+candidates = [
+    (x, y)
+    for x, y in product(range(16, 70), range(19, 71))
+    if fun(x, y, dict1[2026], dict2[2026], dict3[2026])
+]
+
+dist2026 = bfs(2026)
+
+survivors = [
+    (x, y)
+    for x, y in candidates
+    if all(
+        dist2026[light] == abs(x - located[light][0]) + abs(y - located[light][1])
+        for light in located
+    )
+]
+
+print(survivors)
